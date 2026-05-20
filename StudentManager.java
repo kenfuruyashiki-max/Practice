@@ -64,8 +64,7 @@ public class StudentManager {
             return;
         }
 
-        System.out.println("
---- 学生一覧 ---");
+        System.out.println("--- 学生一覧 ---");
 
         for (Student student : students) {
             System.out.println(student);
@@ -107,6 +106,26 @@ public class StudentManager {
         System.out.println("平均点: " + average);
     }
 
+    public static void maxScoreStudent() {
+
+    if (students.isEmpty()) {
+        System.out.println("学生データがありません");
+        return;
+    }
+
+    Student maxStudent = students.get(0);
+
+    for (Student student : students) {
+
+        if (student.getScore() > maxStudent.getScore()) {
+            maxStudent = student;
+        }
+    }
+
+    System.out.println("最高点の学生");
+    System.out.println(maxStudent);
+}
+
     public static void deleteStudent() {
         System.out.print("削除する学籍番号: ");
         String studentId = scanner.nextLine();
@@ -125,13 +144,13 @@ public class StudentManager {
     public static void main(String[] args) {
 
         while (true) {
-            System.out.println("
-===== 学生管理システム =====");
+            System.out.println("===== 学生管理システム =====");
             System.out.println("1. 学生追加");
             System.out.println("2. 一覧表示");
             System.out.println("3. 名前検索");
             System.out.println("4. 平均点表示");
             System.out.println("5. 学生削除");
+            System.out.println("6. 最高点表示");
             System.out.println("0. 終了");
 
             System.out.print("選択してください: ");
@@ -156,6 +175,10 @@ public class StudentManager {
 
                 case "5":
                     deleteStudent();
+                    break;
+
+                case "6":
+                    maxScoreStudent();
                     break;
 
                 case "0":
