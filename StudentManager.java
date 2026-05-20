@@ -79,7 +79,7 @@ public class StudentManager {
 
         for (Student student : students) {
             if (student.getName().contains(keyword)) {
-                System.out.println(student);
+                System.out.println("検索結果: " + student);
                 found = true;
             }
         }
