@@ -144,7 +144,7 @@ public class StudentManager {
     public static void main(String[] args) {
 
         while (true) {
-            System.out.println("===== 学生管理システム =====");
+            System.out.println("===== 学生管理システム Ver2 =====");
             System.out.println("1. 学生追加");
             System.out.println("2. 一覧表示");
             System.out.println("3. 名前検索");
